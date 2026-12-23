@@ -41,7 +41,7 @@ The right-hand matrix is a target. No control has been implemented or tested.
 
 ## Where to start with a limited budget
 
-| Phase | Controls | Effort |
+| Phase | Controls | Effort (in the same order) |
 | --- | --- | --- |
 | 0 to 30 days | C5 named owner, C2 server-side monitoring, C4 payment approval | Low, Medium, Low |
 | 31 to 60 days | C3 alert triage and test attacks, C1 separate agent identities | Medium, High |
@@ -67,9 +67,11 @@ Funnel: 10 sent > 9 flagged > 7 shown to a person > 6 correctly flagged
 K2  Test attacks correctly flagged by a human         60%  Amber
 K3  Median time from behaviour to human alert         2 h  Green
 K4  Flagged test attacks lost before human review     22%  Amber
+
+4-hour rule (C3): broken by 4 of 9 high-severity alerts
 ```
 
-These results are invented to show the calculation. The script also lists each missed attack and the stage where it was lost. K3 looks good here only because it ignores the three attacks nobody saw, so read it together with K2.
+These results are invented to show the calculation. The script also lists each missed attack and the stage where it was lost. K3 is green here, yet the 4-hour rule is broken four times: two alerts arrived late and two never reached a person. A median hides both, so the script checks the rule separately.
 
 ## Three choices worth explaining
 
