@@ -101,6 +101,13 @@ These results are invented to show the calculation. The script also lists each m
 - DIN, [published contents of ISO/IEC 27002:2022](https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:352094880/toc-3338241/download)
 - ISO, [ISO/IEC 27001:2022](https://www.iso.org/standard/27001), [ISO/IEC 27005:2022](https://www.iso.org/standard/80585.html) and [ISO/IEC 42001:2023](https://www.iso.org/standard/42001)
 
+## Licence
+
+- Documents, workbook and images: [CC BY 4.0](LICENSE). You may reuse and adapt them if you credit Omar Babba.
+- Test kit: [MIT](test-kit/LICENSE).
+
+METR's findings and the titles of ISO, NIST and ANSSI publications belong to their owners and are not covered by these licences.
+
 ## Author
 
 Omar Babba
