@@ -20,16 +20,18 @@ A worked risk assessment for a company that runs autonomous AI agents with acces
 - One EBIOS RM scenario: invoice fraud through a hijacked procurement agent
 - One bowtie: instruction drift with no attacker
 
-## Two choices worth explaining
+## Three choices worth explaining
 
 **Score alone does not set priority.** Multiplying ordinal ratings makes a rare but severe risk (2 × 5 = 10) look less urgent than a frequent, moderate one (4 × 3 = 12). Here, any risk with an impact of 5 must be treated, whatever its score.
+
+**Likelihood rates the event, not the worst loss.** Impact is the credible worst case if the event is not contained. The score ranks risks and does not predict annual losses.
 
 **Residual scores are targets.** No control has been implemented or tested, so the register does not claim measured results.
 
 ## Limits
 
 - Ratings and thresholds are qualitative judgements. Calibrate them before any real use.
-- Framework references are pointers, not a claim of compliance. Check them against the official standards.
+- Control numbers and titles were checked against the published contents of ISO/IEC 27002:2022 and NIST's ISO/IEC 42001 crosswalk. The full text of the standards was not reviewed, and the mapping is not a claim of compliance.
 - METR's attacks were simulated and tested at one AI lab. They show what is possible, not how often it happens.
 
 ## Related article
