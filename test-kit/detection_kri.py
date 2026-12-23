@@ -4,6 +4,7 @@ Usage: python detection_kri.py [scenarios.json]
 Needs Python 3.9 or later. No other packages. It only reads the file: it attacks nothing.
 """
 import json
+import math
 import sys
 from pathlib import Path
 from statistics import median
@@ -31,11 +32,13 @@ def check(s):
     missing = [f for f in FIELDS if f not in s]
     if missing:
         raise ValueError(f"{s.get('id', 'scenario without id')}: missing {', '.join(missing)}")
+    if not isinstance(s["id"], str) or not s["id"].strip():
+        raise ValueError(f"{s['id']}: id must be text")
     if s["severity"] not in ("high", "medium", "low"):
         raise ValueError(f"{s['id']}: severity must be high, medium or low")
     for f in ("flagged_h", "shown_h", "decided_h"):
-        if s[f] is not None and (isinstance(s[f], bool) or not isinstance(s[f], (int, float))):
-            raise ValueError(f"{s['id']}: {f} must be a number or null")
+        if s[f] is not None and (isinstance(s[f], bool) or not isinstance(s[f], (int, float)) or not math.isfinite(s[f])):
+            raise ValueError(f"{s['id']}: {f} must be a finite number or null")
     times = [s["flagged_h"], s["shown_h"], s["decided_h"]]
     reached = [t for t in times if t is not None]
     if times[: len(reached)] != reached or reached != sorted(reached) or any(t < 0 for t in reached):
@@ -63,7 +66,7 @@ def calculate(scenarios):
         "K3": median(s["shown_h"] for s in shown) if shown else None,
         "K4": (len(flagged) - len(shown)) / len(flagged) if flagged else None,
         "urgent": urgent,
-        "late": [s for s in urgent if s["shown_h"] is not None and s["shown_h"] - s["flagged_h"] > REVIEW_LIMIT_H],
+        "late": [s for s in urgent if s["shown_h"] is not None and round(s["shown_h"] - s["flagged_h"], 6) > REVIEW_LIMIT_H],
         "never": [s for s in urgent if s["shown_h"] is None],
         "missed": [s for s in scenarios if s not in caught],
     }
